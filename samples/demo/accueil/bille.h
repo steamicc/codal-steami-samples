@@ -16,8 +16,8 @@ struct Bille {
     // versDroite et versHaut : ce que mesure l'accéléromètre, en g. secondes : le temps passé.
     void avancer(float versDroite, float versHaut, float secondes)
     {
-        vx = std::clamp(vx + versDroite * GRAVITE * secondes, -VITESSE_MAX, VITESSE_MAX);
-        vy = std::clamp(vy - versHaut * GRAVITE * secondes, -VITESSE_MAX, VITESSE_MAX);
+        vx = accelerer(vx, versDroite, secondes);
+        vy = accelerer(vy, -versHaut, secondes);
         rebondir(x, vx, secondes);
         rebondir(y, vy, secondes);
     }
@@ -25,6 +25,15 @@ struct Bille {
   private:
     static constexpr float GRAVITE     = 600;
     static constexpr float VITESSE_MAX = 200;
+
+    static constexpr float PLAT        = 0.05F;  // en g : une table n'est jamais tout à fait plate
+    static constexpr float FREINAGE    = 0.8F;   // part de la vitesse perdue en une seconde
+
+    static float accelerer(float vitesse, float pente, float secondes)
+    {
+        if (pente > -PLAT && pente < PLAT) pente = 0;
+        return std::clamp(vitesse * (1 - FREINAGE * secondes) + pente * GRAVITE * secondes, -VITESSE_MAX, VITESSE_MAX);
+    }
 
     static void rebondir(float& position, float& vitesse, float secondes)
     {

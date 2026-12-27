@@ -16,7 +16,7 @@ the sample selected at build time by a configuration flag (`CLIGNOTER_LED_SAMPLE
 is in `main.cpp`). A flag is the name of the sample, after its topic when the name alone says too little
 (`BATTERIE_NIVEAU_SAMPLE`). The build stops on a flag that is not in the list.
 
-[`samples/common/`](samples/common/) holds what several samples share: text, buttons, menu, screens. The part that
+[`samples/common/`](samples/common/) holds what several samples share: text, and programs of the two demos. The part that
 does not need the board is tested on the computer by [`tests/test_common.cpp`](tests/test_common.cpp).
 
 The samples move, one after the other, to `Steami`, the object of
