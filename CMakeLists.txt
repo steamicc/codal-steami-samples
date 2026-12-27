@@ -2,6 +2,15 @@ project(codal-steami-samples)
 
 include("${CODAL_UTILS_LOCATION}")
 
+# An unknown sample in codal.json would build the default one without a word: stop instead.
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/samples/main.cpp" MAIN_CPP)
+foreach(field ${CODAL_FIELDS})
+    string(REGEX MATCH "[^A-Z0-9_]${field}[^A-Z0-9_]" KNOWN_SAMPLE "${MAIN_CPP}")
+    if("${field}" MATCHES "_SAMPLE$" AND NOT KNOWN_SAMPLE)
+        message(FATAL_ERROR "No sample is named ${field}: see the list in samples/main.cpp.")
+    endif()
+endforeach()
+
 # find sources and headers
 RECURSIVE_FIND_FILE(TOP_LEVEL_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/source" "*.h")
 RECURSIVE_FIND_FILE(TOP_LEVEL_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/source" "*.c")

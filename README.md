@@ -13,7 +13,7 @@ program the board are MicroPython and Arduino: see the [STeaMi wiki](https://wik
 One folder per sample in [`samples/`](samples/): `<topic>/<name>/<name>.cpp`, with the names of
 [arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample). [`samples/main.cpp`](samples/main.cpp) starts
 the sample selected at build time by a configuration flag (`CLIGNOTER_LED_SAMPLE` by default; the list
-is in `main.cpp`).
+is in `main.cpp`). The build stops on a flag that is not in the list.
 
 [`samples/common/`](samples/common/) holds what several samples share: text, buttons, menu, screens. The part that
 does not need the board is tested on the computer by [`tests/test_common.cpp`](tests/test_common.cpp).
