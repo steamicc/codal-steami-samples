@@ -36,6 +36,8 @@
     #include "FUS_WS_Operator.h"
 #elif defined(BLE_BROADCAST_SAMPLE)
     #include "BLE_Broadcast_Sample.h"
+#elif defined(JACDAC_SAMPLE)
+    #include "JacdacSample.h"
 #elif defined(OOB_SAMPLE)
     #include "oob.h"
 #else

@@ -33,6 +33,12 @@ jobs:
           path: codal/libraries/codal-stm32
           submodules: recursive
 
+      - name: checkout codal-jacdac
+        uses: actions/checkout@v2
+        with:
+          repository: letssteam/codal-jacdac
+          path: codal/libraries/codal-jacdac
+
       - name: checkout codal-stm32-STEAM32_WB55RG
         uses: actions/checkout@v2
         with:
