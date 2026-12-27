@@ -123,7 +123,12 @@ void JacdacSample_main(codal::STeaMi& steami)
     while (true) {
         steami.sleep(1'000);
 
+        // les trames recues sont aussi traitees ici, sans attendre un evenement
+        jacdac.process();
+
         const jd_diagnostics_t& d = jacdac.diagnostics();
+        printf("annonces %lu, emis %lu, refus %lu | ", (unsigned long)jacdac.announceCount(),
+               (unsigned long)d.packets_sent, (unsigned long)jacdac.sendFailureCount());
         printf("%d module(s) | recus %lu, perdus %lu | erreurs: ligne %lu, uart %lu, delai %lu\r\n", jacdac.deviceCount(),
                (unsigned long)d.packets_received, (unsigned long)d.packets_dropped, (unsigned long)d.bus_lo_error,
                (unsigned long)d.bus_uart_error, (unsigned long)d.bus_timeout_error);
