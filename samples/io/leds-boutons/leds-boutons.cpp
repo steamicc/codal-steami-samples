@@ -19,7 +19,9 @@ void ledsBoutons(codal::STeaMi& steami)
                   {SteamiButton::B, SteamiLed::GREEN, "B"},
                   {SteamiButton::MENU, SteamiLed::BLUE, "MENU"}};
 
-    SteamiButtons boutons;
+    // static : les interruptions des boutons lisent cet objet. Dans la pile, CODAL le déplacerait pendant
+    // sleep(), et le programme planterait au prochain appui.
+    static SteamiButtons boutons;
     SteamiLed led;
     boutons.begin();
 
