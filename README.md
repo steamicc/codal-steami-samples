@@ -53,3 +53,10 @@ The sources of the FUS operator used to flash the wireless stack are maintained 
 [DapLink-EasyFlash, `fus-operator/`](https://github.com/steamicc/DapLink-EasyFlash/tree/main/fus-operator).
 The original files stay here in
 [`samples/Peripherals/FUS_WS_Operator`](samples/Peripherals/FUS_WS_Operator).
+
+## License
+
+[GPL-3.0-or-later](LICENSE), with an [additional permission](LICENSE-EXCEPTION.md) to link with the
+software of STMicroelectronics under SLA0044 (Bluetooth and USB).
+
+The code published before this change was under the MIT license: its notice stays in [LICENSES/MIT.txt](LICENSES/MIT.txt).
