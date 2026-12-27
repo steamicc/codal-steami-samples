@@ -58,7 +58,7 @@ LIS2MDL* lis        = nullptr;
 
 void Demo_OOB(codal::STeaMi& steami)
 {
-    spi       = &steami.spiExt;
+    spi       = &steami.spiInt;
     cs        = &steami.io.csDisplay;
     dc        = &steami.io.misoDisplay;
     rst       = &steami.io.resetDisplay;
