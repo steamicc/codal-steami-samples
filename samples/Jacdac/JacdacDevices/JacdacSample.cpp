@@ -52,9 +52,39 @@ void printId(uint64_t id)
     printf("%08lX%08lX", (unsigned long)(id >> 32), (unsigned long)(id & 0xFFFFFFFF));
 }
 
-// Called for every packet: prints the button events.
+// The announce of a module starts with a counter: 1 after a start, then up to 15. A counter that
+// goes back means that the module restarted.
+void watchRestarts(const jd_packet_t* packet)
+{
+    static uint64_t ids[JACDAC_MAX_DEVICES];
+    static uint8_t counters[JACDAC_MAX_DEVICES];
+    static uint16_t restarts[JACDAC_MAX_DEVICES];
+    static int known = 0;
+
+    const uint8_t counter = packet->data[0] & 0x0F;
+    int i                 = 0;
+    while (i < known && ids[i] != packet->device_identifier) i++;
+    if (i == JACDAC_MAX_DEVICES) return;
+    if (i == known) {
+        ids[known++] = packet->device_identifier;
+    }
+    else if (counter < counters[i]) {
+        printf("  redemarrage ");
+        printId(packet->device_identifier);
+        printf(": %u\r\n", ++restarts[i]);
+    }
+    counters[i] = counter;
+}
+
+// Called for every packet: prints the restarts of the modules and the button events.
 void onPacket(jd_packet_t* packet, void*)
 {
+    if (!(packet->flags & JD_FRAME_FLAG_COMMAND) && packet->service_number == 0 && packet->service_command == 0 &&
+        packet->service_size >= 4) {
+        watchRestarts(packet);
+        return;
+    }
+
     if ((packet->flags & JD_FRAME_FLAG_COMMAND) || !(packet->service_command & EVENT_MASK)) return;
 
     const JacdacDevice* device = bus->find(packet->device_identifier);
