@@ -25,10 +25,10 @@ static constexpr auto sample = distanceMesure;
 static constexpr auto sample = batterieNiveau;
 #elif defined(DRIVER_IMP34DT05_SAMPLE)
 static constexpr auto sample = driverImp34dt05;
-#elif defined(DRIVER_SSD1327_SAMPLE)
-static constexpr auto sample = driverSsd1327;
-#elif defined(DRIVER_DAPLINK_FLASH_SAMPLE)
-static constexpr auto sample = driverDaplinkFlash;
+#elif defined(PREMIER_PROGRAMME_SAMPLE)
+static constexpr auto sample = premierProgramme;
+#elif defined(STOCKAGE_USB_SAMPLE)
+static constexpr auto sample = stockageUsb;
 #elif defined(HORLOGE_SAMPLE)
 static constexpr auto sample = horloge;
 #elif defined(FAUTE_SAMPLE)
