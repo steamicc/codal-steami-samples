@@ -1,3 +1,6 @@
+// Every sample is compiled whatever the one chosen: this one needs the value of FAULT_SAMPLE.
+#ifdef FAULT_SAMPLE
+
 #include "FaultSample.h"
 
 #include <cstdio>
@@ -60,3 +63,5 @@ void FaultSample(codal::STeaMi& steami)
     printf("Pas de faute : ce message ne devrait pas s'afficher.\r\n");
     while (true) steami.sleep(1'000);
 }
+
+#endif  // FAULT_SAMPLE
