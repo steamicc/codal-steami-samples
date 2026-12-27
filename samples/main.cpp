@@ -2,6 +2,8 @@
 
 #if defined(BUTTONS_SAMPLE)
     #include "ButtonSample.h"
+#elif defined(FAULT_SAMPLE)
+    #include "FaultSample.h"
 #elif defined(SERIAL_SAMPLE)
     #include "SerialSample.h"
 #elif defined(SIGLE_WIRE_SERIAL_SAMPLE)
