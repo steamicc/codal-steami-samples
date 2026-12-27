@@ -1,12 +1,14 @@
 // Ce que les exemples calculent sans la carte. Aucune bibliotheque : g++ et assert suffisent.
 #undef NDEBUG
 #include <cassert>
+#include <cmath>
 #include <cstdio>
 
 #include "frequency.h"
 #include "text.h"
 #include "../samples/demo/accueil/bille.h"
 #include "../samples/demo/accueil/jeu.h"
+#include "../samples/demo/composants/reglage.h"
 
 int main()
 {
@@ -52,6 +54,14 @@ int main()
     }
     assert(bille.x > 64 && bille.y < 64);
 
+    // Sur une table presque plate, elle ne bouge pas ; lancée, elle finit par s'arrêter.
+    Bille posee;
+    for (int i = 0; i < 1000; i++) posee.avancer(-0.02F, -0.02F, 0.05F);
+    assert(posee.x == 64 && posee.y == 64);
+    posee.vx = 100;
+    for (int i = 0; i < 400; i++) posee.avancer(0, 0, 0.05F);
+    assert(std::fabs(posee.vx) < 0.1F);
+
     // Un tir dans l'axe touche l'astéroïde, même quand l'écran est lent.
     for (const float image : {0.01F, 0.1F, 0.25F}) {
         Jeu jeu(0);
@@ -76,6 +86,31 @@ int main()
     Jeu tour(0);
     for (int i = 0; i < 20; i++) tour.tourner(1, 0.1F);
     assert(std::fabs(tour.angle()) < 0.1F);
+
+    // Le réglage de l'horloge : chaque champ boucle, et le jour existe toujours dans le mois.
+    Reglage noel(25, 12, 26, 23, 59);
+    assert(noel.jourDeSemaine() == 5);
+    noel.changer(Reglage::MINUTE, 1);
+    noel.changer(Reglage::HEURE, 1);
+    noel.changer(Reglage::MOIS, 1);
+    assert(noel[Reglage::MINUTE] == 0 && noel[Reglage::HEURE] == 0 && noel[Reglage::MOIS] == 1);
+    noel.changer(Reglage::ANNEE, -1);
+    assert(noel[Reglage::ANNEE] == 25);
+
+    Reglage fin(31, 1, 28, 0, 0);
+    fin.changer(Reglage::MOIS, 1);
+    assert(fin[Reglage::JOUR] == 29 && fin.jourDeSemaine() == 2);  // mardi 29 février 2028
+    fin.changer(Reglage::ANNEE, 1);
+    assert(fin[Reglage::JOUR] == 28);
+    fin.changer(Reglage::JOUR, 1);
+    assert(fin[Reglage::JOUR] == 1);
+    fin.changer(Reglage::JOUR, -1);
+    assert(fin[Reglage::JOUR] == 28);
+    assert(Reglage(1, 1, 0, 0, 0).jourDeSemaine() == 6 && Reglage(3, 1, 27, 0, 0).jourDeSemaine() == 7);
+
+    // Une horloge jamais réglée donne des zéros.
+    const Reglage neuve(0, 0, 0, 0, 0);
+    assert(neuve[Reglage::JOUR] == 1 && neuve[Reglage::MOIS] == 1);
 
     puts("OK");
 }
