@@ -20,11 +20,11 @@ void microphoneNiveau(codal::STeaMi& steami)
     }
 
     while (true) {
-        steami.sleep(500);  // avant la mesure : au démarrage, le micro donne un niveau trop haut
         const float niveau = microphone.read();
         const float hertz  = niveau < 60 ? NAN : microphone.frequency();
         printf("Niveau : %.1f dB", niveau);
         if (!std::isnan(hertz)) printf("  Fréquence : %.0f Hz", hertz);
         printf("\r\n");
+        steami.sleep(500);
     }
 }
