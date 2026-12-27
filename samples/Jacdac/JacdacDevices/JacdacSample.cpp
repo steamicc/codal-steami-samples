@@ -64,6 +64,23 @@ void onPacket(jd_packet_t* packet, void*)
     const uint8_t code = packet->service_command & 0xFF;
     if (code != BUTTON_EVT_DOWN && code != BUTTON_EVT_UP) return;
 
+    // Un module envoie chaque evenement trois fois, avec le meme compteur (bits 8 a 14 de la
+    // commande) : les copies ne sont affichees qu'une fois.
+    static uint64_t lastDevice[4];
+    static uint16_t lastCommand[4];
+    static uint8_t next;
+    for (int i = 0; i < 4; i++) {
+        if (lastDevice[i] == packet->device_identifier) {
+            if (lastCommand[i] == packet->service_command) return;
+            lastCommand[i] = packet->service_command;
+            goto fresh;
+        }
+    }
+    lastDevice[next]  = packet->device_identifier;
+    lastCommand[next] = packet->service_command;
+    next              = (next + 1) % 4;
+fresh:
+
     printf("  button ");
     printId(device->id);
     printf(code == BUTTON_EVT_DOWN ? ": down\r\n" : ": up\r\n");
