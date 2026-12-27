@@ -1,45 +1,46 @@
-#include "STeaMi.h"
+#include "samples.h"
 
-#if defined(BUTTONS_SAMPLE)
-    #include "ButtonSample.h"
-#elif defined(FAULT_SAMPLE)
-    #include "FaultSample.h"
-#elif defined(SERIAL_SAMPLE)
-    #include "SerialSample.h"
-#elif defined(SIGLE_WIRE_SERIAL_SAMPLE)
-    #include "SingleWireSerialSample.h"
-#elif defined(SAI_SAMPLE)
-    #include "SAI_sample.h"
-#elif defined(VL53L1X_SAMPLE)
-    #include "VL53L1X_sample.h"
-#elif defined(WSEN_PADS_SAMPLE)
-    #include "WSEN-PADS_sample.h"
-#elif defined(BME280_SAMPLE)
-    #include "BME280_sample.h"
-#elif defined(SCANNER_I2C_SAMPLE)
-    #include "ScannerI2C.h"
-#elif defined(OLED_SSD1327_SAMPLE)
-    #include "OLED_SSD1327.h"
-#elif defined(APDS9960_SAMPLE)
-    #include "APDS9960_sample.h"
-#elif defined(BQ27441_SAMPLE)
-    #include "BQ27441_sample.h"
-#elif defined(RTC_SAMPLE)
-    #include "RTC_sample.h"
-#elif defined(DAPLINK_FLASH_SAMPLE)
-    #include "DapLink_Flash_sample.h"
-#elif defined(DEMO_SAMPLE)
-    #include "demo_sample.h"
+// La seule liste des options : la CI construit chacune de celles qui sont citees ici.
+#if defined(LEDS_BOUTONS_SAMPLE)
+static constexpr auto sample = ledsBoutons;
+#elif defined(CONSOLE_SAMPLE)
+static constexpr auto sample = console;
+#elif defined(I2C_INTERNE_SAMPLE)
+static constexpr auto sample = i2cInterne;
+#elif defined(SERIE_UN_FIL_SAMPLE)
+static constexpr auto sample = serieUnFil;
+#elif defined(BLE_ANNONCE_SAMPLE)
+static constexpr auto sample = bleAnnonce;
+#elif defined(JACDAC_MODULES_SAMPLE)
+static constexpr auto sample = jacdacModules;
+#elif defined(DRIVER_BME280_SAMPLE)
+static constexpr auto sample = driverBme280;
+#elif defined(DRIVER_WSEN_SAMPLE)
+static constexpr auto sample = driverWsen;
+#elif defined(DRIVER_APDS9960_SAMPLE)
+static constexpr auto sample = driverApds9960;
+#elif defined(DRIVER_VL53L1X_SAMPLE)
+static constexpr auto sample = driverVl53l1x;
+#elif defined(DRIVER_BQ27441_SAMPLE)
+static constexpr auto sample = driverBq27441;
+#elif defined(DRIVER_IMP34DT05_SAMPLE)
+static constexpr auto sample = driverImp34dt05;
+#elif defined(DRIVER_SSD1327_SAMPLE)
+static constexpr auto sample = driverSsd1327;
+#elif defined(DRIVER_DAPLINK_FLASH_SAMPLE)
+static constexpr auto sample = driverDaplinkFlash;
+#elif defined(HORLOGE_SAMPLE)
+static constexpr auto sample = horloge;
+#elif defined(FAUTE_SAMPLE)
+static constexpr auto sample = faute;
+#elif defined(COMPOSANTS_SAMPLE)
+static constexpr auto sample = composants;
+#elif defined(ACCUEIL_SAMPLE)
+static constexpr auto sample = accueil;
 #elif defined(FUS_WS_OPERATOR_SAMPLE)
-    #include "FUS_WS_Operator.h"
-#elif defined(BLE_BROADCAST_SAMPLE)
-    #include "BLE_Broadcast_Sample.h"
-#elif defined(JACDAC_SAMPLE)
-    #include "JacdacSample.h"
-#elif defined(OOB_SAMPLE)
-    #include "oob.h"
-#else
-    #include "BlinkSample.h"
+static constexpr auto sample = FUS_WS_Operator;
+#else  // CLIGNOTER_LED_SAMPLE
+static constexpr auto sample = clignoterLed;
 #endif
 
 codal::STeaMi steami;
@@ -47,7 +48,7 @@ codal::STeaMi steami;
 auto main() -> int
 {
     steami.init();
-    SAMPLE_MAIN(steami);
+    sample(steami);
     codal::release_fiber();
     return 0;
 }
