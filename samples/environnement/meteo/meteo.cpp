@@ -21,8 +21,9 @@ void meteo(codal::STeaMi& steami)
     humidite.begin();
     pression.begin();
 
-    printf("Carte %s : température et humidité par %s et %s, pression par %s\r\n", Steami.releaseName(),
-           temperature.chip(), humidite.chip(), pression.chip());
+    printf("Carte %s\r\n", Steami.releaseName());
+    printf("Capteurs : température %s, humidité %s, pression %s\r\n", temperature.chip(), humidite.chip(),
+           pression.chip());
 
     while (true) {
         printf("Température : %.2f °C  Humidité : %.2f %%  Pression : %.2f hPa  Altitude : %.2f m\r\n",
