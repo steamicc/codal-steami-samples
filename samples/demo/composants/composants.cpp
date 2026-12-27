@@ -106,7 +106,7 @@ void ecouter(Demo& demo)
 
     while (!demo.suivant()) {
         const float niveau    = microphone.read();
-        const float frequence = microphone.frequency(60);
+        const float frequence = niveau < 60 ? NAN : microphone.frequency();
         demo.ecran.clear();
         demo.ecran.gauge(niveau, 30, 110);
         demo.ecran.value(niveau, "dB", SteamiAt::CENTER, "SON");
