@@ -23,8 +23,8 @@ static constexpr auto sample = lumiereCouleur;
 static constexpr auto sample = distanceMesure;
 #elif defined(BATTERIE_NIVEAU_SAMPLE)
 static constexpr auto sample = batterieNiveau;
-#elif defined(DRIVER_IMP34DT05_SAMPLE)
-static constexpr auto sample = driverImp34dt05;
+#elif defined(MICROPHONE_NIVEAU_SAMPLE)
+static constexpr auto sample = microphoneNiveau;
 #elif defined(PREMIER_PROGRAMME_SAMPLE)
 static constexpr auto sample = premierProgramme;
 #elif defined(STOCKAGE_USB_SAMPLE)

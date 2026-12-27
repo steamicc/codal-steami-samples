@@ -7,9 +7,9 @@
 #include <SteamiColor.h>
 #include <SteamiDistance.h>
 #include <SteamiGyroscope.h>
-#include <SteamiIMP34DT05.h>
 #include <SteamiLight.h>
 #include <SteamiMagnetometer.h>
+#include <SteamiMicrophone.h>
 #include <SteamiUsbFile.h>
 
 #include <cmath>
@@ -101,12 +101,12 @@ void mesurerLumiere(Demo& demo)
 
 void ecouter(Demo& demo)
 {
-    static SteamiIMP34DT05 micro;  // son interruption l'utilise : hors de la pile
-    if (!micro.begin()) return absent(demo, "Micro", "le micro ne démarre pas");
+    SteamiMicrophone microphone;
+    if (!microphone.begin()) return absent(demo, "Micro", microphone.error());
 
     while (!demo.suivant()) {
-        const float niveau    = micro.levelDbSpl();
-        const float frequence = micro.dominantFrequencyHz();
+        const float niveau    = microphone.read();
+        const float frequence = microphone.frequency();
         demo.ecran.clear();
         demo.ecran.gauge(niveau, 30, 110);
         demo.ecran.value(niveau, "dB", SteamiAt::CENTER, "SON");
@@ -114,7 +114,7 @@ void ecouter(Demo& demo)
         demo.ecran.show();
         demo.steami.sleep(20);
     }
-    micro.end();
+    microphone.end();
 }
 
 // Haut et bas choisissent un champ, gauche et droite le changent. A enregistre, B annule.
