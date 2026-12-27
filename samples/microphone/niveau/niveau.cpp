@@ -6,7 +6,8 @@
 #include <cstdio>
 
 // Le niveau sonore et la note dominante, deux fois par seconde. Le niveau est une estimation, sans
-// étalonnage de la carte. Un son trop faible n'a pas de note : la ligne s'arrête au niveau.
+// étalonnage de la carte. Sous 60 dB, le bruit d'une pièce calme donnerait une note au hasard : la
+// ligne s'arrête alors au niveau.
 
 void microphoneNiveau(codal::STeaMi& steami)
 {
@@ -18,9 +19,11 @@ void microphoneNiveau(codal::STeaMi& steami)
         return;
     }
 
+    microphone.read();  // la première mesure est trop haute : elle ne compte pas
+
     while (true) {
         printf("Niveau : %.1f dB", microphone.read());
-        const float hertz = microphone.frequency();
+        const float hertz = microphone.frequency(60);
         if (!std::isnan(hertz)) printf("  Fréquence : %.0f Hz", hertz);
         printf("\r\n");
         steami.sleep(500);
