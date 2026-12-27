@@ -22,30 +22,22 @@ using namespace std;
 #include "ism330dl.h"
 #include "lis2mdl.h"
 #include "mcp23009-e.h"
+#include "buttons.h"
 #include "menu.h"
 #include "pcm_utils.h"
 #include "pdm2pcm.h"
+#include "screens.h"
 #include "ssd1327.h"
+#include "text.h"
 
 constexpr uint16_t AUDIO_BUFFER = 256;
 
-constexpr uint8_t MCP_GPIO_1    = 0;
-constexpr uint8_t MCP_GPIO_2    = 1;
-constexpr uint8_t MCP_GPIO_3    = 2;
-constexpr uint8_t MCP_GPIO_4    = 3;
-constexpr uint8_t MCP_GP_RIGHT  = 4;
-constexpr uint8_t MCP_GP_BOTTOM = 5;
-constexpr uint8_t MCP_GP_LEFT   = 6;
-constexpr uint8_t MCP_GP_UP     = 7;
-
+codal::STeaMi* board = nullptr;
 STM32I2C* i2c_qwiic             = nullptr;
 STM32SPI* spi                   = nullptr;
 STM32Pin* cs                    = nullptr;
 STM32Pin* dc                    = nullptr;
 STM32Pin* rst                   = nullptr;
-STM32Pin* led_red               = nullptr;
-STM32Pin* led_green             = nullptr;
-STM32Pin* led_blue              = nullptr;
 SSD1327_SPI* ssd                = nullptr;
 
 STM32Pin* btnMenu               = nullptr;
@@ -78,25 +70,6 @@ STM32Pin* microbit_analog_pad_pins[3] = {nullptr};
 uint16_t rawMicData[AUDIO_BUFFER];
 bool processedMicData = true;
 
-string fToStr(float value, unsigned pres)
-{
-    int ent = (int)value;
-    int dec = (int)((value - ent) * pow(10, pres));
-
-    return to_string(ent) + "." + to_string(abs(dec));
-}
-
-bool click_button(STM32Pin* btn)
-{
-    if (btn->getDigitalValue() == 0) {
-        while (btn->getDigitalValue() == 0);
-
-        return true;
-    }
-
-    return false;
-}
-
 void show_main_menu()
 {
     mcp->interruptOnFalling(MCP_GP_BOTTOM, []() { mainMenu->moveDown(); });
@@ -105,8 +78,7 @@ void show_main_menu()
     mainMenu->show();
 
     while (1) {
-        if (btnA->getDigitalValue() == 0) {
-            while (btnA->getDigitalValue() == 0);
+        if (click_button(btnA)) {
             break;
         }
 
@@ -133,8 +105,8 @@ void show_temp_hum()
         }
 
         ssd->fill(0x00);
-        ssd->drawText("Temperature: " + fToStr(hts->getTemperature(), 2) + " C", 5, 55, 0xFF);
-        ssd->drawText("Humidite: " + fToStr(hts->getHumidity(), 2) + " %HR", 5, 65, 0xFF);
+        ssd->drawText("Temperature: " + decimal(hts->getTemperature(), 2) + " C", 5, 55, 0xFF);
+        ssd->drawText("Humidite: " + decimal(hts->getHumidity(), 2) + " %HR", 5, 65, 0xFF);
 
         ssd->show();
     }
@@ -150,8 +122,8 @@ void show_pressure()
         }
 
         ssd->fill(0x00);
-        ssd->drawText("Pression: " + fToStr(pres->getPressure(), 2) + " kPa", 5, 55, 0xFF);
-        ssd->drawText("Temperature: " + fToStr(pres->getTemperature(), 2) + " C", 5, 65, 0xFF);
+        ssd->drawText("Pression: " + decimal(pres->getPressure(), 2) + " kPa", 5, 55, 0xFF);
+        ssd->drawText("Temperature: " + decimal(pres->getTemperature(), 2) + " C", 5, 65, 0xFF);
 
         ssd->show();
     }
@@ -167,7 +139,7 @@ void show_tof()
         }
 
         ssd->fill(0x00);
-        ssd->drawText("Distance: " + fToStr(tof->getDistance(), 2) + " mm", 5, 60, 0xFF);
+        ssd->drawText("Distance: " + decimal(tof->getDistance(), 2) + " mm", 5, 60, 0xFF);
         ssd->show();
     }
 }
@@ -199,9 +171,9 @@ void show_acc_gyro_magn()
             ssd->drawText("Accelerometer", 25, 20, 0xFF);
             auto accel = ism->readAccelerometerData();
 
-            ssd->drawText("X: " + fToStr(accel.x, 2), 20, 49, 0xFF);
-            ssd->drawText("Y: " + fToStr(accel.y, 2), 20, 58, 0xFF);
-            ssd->drawText("Z: " + fToStr(accel.z, 2), 20, 67, 0xFF);
+            ssd->drawText("X: " + decimal(accel.x, 2), 20, 49, 0xFF);
+            ssd->drawText("Y: " + decimal(accel.y, 2), 20, 58, 0xFF);
+            ssd->drawText("Z: " + decimal(accel.z, 2), 20, 67, 0xFF);
 
             ssd->drawText("<- Magneto", 20, 87, 0xFF);
             ssd->drawText("-> Gyro", 20, 96, 0xFF);
@@ -210,9 +182,9 @@ void show_acc_gyro_magn()
             ssd->drawText("Gyroscope", 30, 20, 0xFF);
             auto gyro = ism->readGyroscopeData();
 
-            ssd->drawText("X: " + fToStr(gyro.x, 2), 20, 49, 0xFF);
-            ssd->drawText("Y: " + fToStr(gyro.y, 2), 20, 58, 0xFF);
-            ssd->drawText("Z: " + fToStr(gyro.z, 2), 20, 67, 0xFF);
+            ssd->drawText("X: " + decimal(gyro.x, 2), 20, 49, 0xFF);
+            ssd->drawText("Y: " + decimal(gyro.y, 2), 20, 58, 0xFF);
+            ssd->drawText("Z: " + decimal(gyro.z, 2), 20, 67, 0xFF);
 
             ssd->drawText("<- Accelero", 20, 87, 0xFF);
             ssd->drawText("-> Magneto", 20, 96, 0xFF);
@@ -222,9 +194,9 @@ void show_acc_gyro_magn()
 
             auto magn = lis->readData();
 
-            ssd->drawText("X: " + fToStr(magn.x, 2), 20, 49, 0xFF);
-            ssd->drawText("Y: " + fToStr(magn.y, 2), 20, 58, 0xFF);
-            ssd->drawText("Z: " + fToStr(magn.z, 2), 20, 67, 0xFF);
+            ssd->drawText("X: " + decimal(magn.x, 2), 20, 49, 0xFF);
+            ssd->drawText("Y: " + decimal(magn.y, 2), 20, 58, 0xFF);
+            ssd->drawText("Z: " + decimal(magn.z, 2), 20, 67, 0xFF);
 
             ssd->drawText("<- Gyro", 20, 87, 0xFF);
             ssd->drawText("-> Accelero", 20, 96, 0xFF);
@@ -281,7 +253,7 @@ void show_microphone()
             }
 
             ssd->fill(0x00);
-            ssd->drawText("Decibel: " + fToStr(PCMUtils::toDecibel(conv), 1) + "dB", 5, 60, 0xFF);
+            ssd->drawText("Decibel: " + decimal(PCMUtils::toDecibel(conv), 1) + "dB", 5, 60, 0xFF);
             ssd->show();
 
             processedMicData = true;
@@ -300,88 +272,6 @@ void micro_on_data(const int32_t* data)
 
         processedMicData = false;
     }
-}
-
-void show_buzzer()
-{
-    uint8_t* cursor = new uint8_t(2);
-    int* freq       = new int(440);
-
-    mcp->interruptOnFalling(MCP_GP_BOTTOM, [=]() {
-        int p     = pow(10, *cursor);
-        int digit = int(*freq / p) % 10;
-        if (digit == 0) {
-            return;
-        }
-
-        *freq -= p;
-        buzzer->setAnalogPeriodUs(1'000'000 / *freq);
-        buzzer->setAnalogValue(255);
-    });
-
-    mcp->interruptOnFalling(MCP_GP_UP, [=]() {
-        int p     = pow(10, *cursor);
-        int digit = int(*freq / p) % 10;
-        if (digit == 9) {
-            return;
-        }
-
-        *freq += p;
-        buzzer->setAnalogPeriodUs(1'000'000 / *freq);
-        buzzer->setAnalogValue(255);
-    });
-
-    mcp->interruptOnFalling(MCP_GP_LEFT, [=]() {
-        if (*cursor < 5) {
-            (*cursor)++;
-        }
-    });
-
-    mcp->interruptOnFalling(MCP_GP_RIGHT, [=]() {
-        if (*cursor > 0) {
-            (*cursor)--;
-        }
-    });
-
-    buzzer->setAnalogPeriodUs(1'000'000 / *freq);
-    buzzer->setAnalogValue(255);
-
-    while (1) {
-        if (click_button(btnMenu)) {
-            break;
-        }
-
-        auto freqStr     = std::to_string(*freq);
-        string cursorStr = "      ";
-
-        while (freqStr.size() < 5) {
-            freqStr = "0" + freqStr;
-        }
-
-        for (int8_t i = 4; i >= 0; --i) {
-            if (i == *cursor) {
-                cursorStr.push_back('^');
-            }
-            else {
-                cursorStr.push_back(' ');
-            }
-        }
-
-        ssd->fill(0x00);
-        ssd->drawText("Freq: " + freqStr + "Hz", 15, 40, 0xFF);
-        ssd->drawText(cursorStr, 15, 48, 0xFF);
-        ssd->drawText("< / >: change digit", 5, 66, 0xFF);
-        ssd->drawText("^ / v: de/increase", 5, 75, 0xFF);
-        ssd->show();
-
-        fiber_sleep(100);
-    }
-
-    buzzer->setAnalogValue(0);
-    mcp->disableInterrupt(MCP_GP_BOTTOM);
-    mcp->disableInterrupt(MCP_GP_UP);
-    delete cursor;
-    delete freq;
 }
 
 const char* weekdayToStr(uint8_t wd)
@@ -445,7 +335,7 @@ void show_rtc()
     RTC_Time time;
 
     mcp->interruptOnFalling(MCP_GP_BOTTOM, [=]() {
-        if (!isInSettingMode) return;
+        if (!*isInSettingMode) return;
 
         switch (*page) {
             case 0:
@@ -482,7 +372,7 @@ void show_rtc()
     });
 
     mcp->interruptOnFalling(MCP_GP_UP, [=]() {
-        if (!isInSettingMode) return;
+        if (!*isInSettingMode) return;
 
         switch (*page) {
             case 0:
@@ -638,67 +528,6 @@ void show_button()
     }
 }
 
-void show_rgb()
-{
-    uint8_t* select_line = new uint8_t(0);
-    int state_red        = 0;
-    int state_green      = 0;
-    int state_blue       = 0;
-
-    mcp->interruptOnFalling(MCP_GP_BOTTOM, [=]() {
-        if (*select_line < 2) {
-            (*select_line)++;
-        }
-    });
-
-    mcp->interruptOnFalling(MCP_GP_UP, [=]() {
-        if (*select_line > 0) {
-            (*select_line)--;
-        }
-    });
-
-    while (1) {
-        if (click_button(btnMenu)) {
-            break;
-        }
-
-        if (click_button(btnA)) {
-            switch (*select_line) {
-                case 0:
-                    state_red = state_red == 0 ? 1 : 0;
-                    led_red->setDigitalValue(state_red);
-                    break;
-
-                case 1:
-                    state_green = state_green == 0 ? 1 : 0;
-                    led_green->setDigitalValue(state_green);
-                    break;
-
-                case 2:
-                    state_blue = state_blue == 0 ? 1 : 0;
-                    led_blue->setDigitalValue(state_blue);
-                    break;
-            }
-        }
-
-        ssd->fill(0x00);
-        ssd->drawText("Toggle Red LED", 15, 51, 0xFF);
-        ssd->drawText("Toggle Green LED", 15, 60, 0xFF);
-        ssd->drawText("Toggle Blue LED", 15, 69, 0xFF);
-        ssd->drawText(">", 5, (*select_line) * 9 + 51, 0xFF);
-        ssd->show();
-
-        fiber_sleep(1);
-    }
-
-    mcp->disableInterrupt(MCP_GP_BOTTOM);
-    mcp->disableInterrupt(MCP_GP_UP);
-    led_red->setDigitalValue(0);
-    led_green->setDigitalValue(0);
-    led_blue->setDigitalValue(0);
-    delete select_line;
-}
-
 void show_screen()
 {
     ssd->fill(0x00);
@@ -765,15 +594,15 @@ void show_battery()
         else {
             if (is_first_page) {
                 ssd->fill(0x00);
-                ssd->drawText("Charge: " + fToStr(battery->state_of_charge(), 0) + "%", 5, 45, 0xFF);
-                ssd->drawText("Voltage: " + fToStr(battery->get_voltage(), 2) + "V", 5, 53, 0xFF);
-                ssd->drawText("Avg. Current: " + fToStr(battery->get_average_current(), 2) + "A", 5, 62, 0xFF);
-                ssd->drawText("Avg. Power: " + fToStr(battery->get_average_power(), 2) + "W", 5, 71, 0xFF);
+                ssd->drawText("Charge: " + decimal(battery->state_of_charge(), 0) + "%", 5, 45, 0xFF);
+                ssd->drawText("Voltage: " + decimal(battery->get_voltage(), 2) + "V", 5, 53, 0xFF);
+                ssd->drawText("Avg. Current: " + decimal(battery->get_average_current(), 2) + "A", 5, 62, 0xFF);
+                ssd->drawText("Avg. Power: " + decimal(battery->get_average_power(), 2) + "W", 5, 71, 0xFF);
                 ssd->show();
             }
             else {
                 ssd->fill(0x00);
-                ssd->drawText("Temp.: " + fToStr(battery->get_temperature(), 2) + "C", 5, 45, 0xFF);
+                ssd->drawText("Temp.: " + decimal(battery->get_temperature(), 2) + "C", 5, 45, 0xFF);
 
                 sprintf(buff, "0x%04X", battery->device_type());
                 ssd->drawText("Dev. type: " + std::string(buff), 5, 53, 0xFF);
@@ -1063,7 +892,7 @@ void show_jacdac()
 {
     uint32_t timeout     = 0;
     uint8_t data_to_send = 0;
-    char buff[3]         = {0};
+    char buff[4]         = {0};
     bool is_tx_mode      = true;
     jacdac->setMode(SingleWireMode::SingleWireTx);
 
@@ -1107,10 +936,10 @@ void show_jacdac()
             jacdac->putc(data_to_send);
         }
         else {
-            uint8_t rcv = jacdac->getc();
+            int rcv = jacdac->getc();
 
             if (rcv != DEVICE_NO_DATA) {
-                sprintf(buff, "%03u", rcv);
+                sprintf(buff, "%03d", rcv);
             }
 
             ssd->fill(0x00);
@@ -1206,6 +1035,7 @@ void show_qwic()
 
 void Demo_main(codal::STeaMi& steami)
 {
+    board     = &steami;
     i2c_qwiic = &steami.i2cExt;
     spi       = &steami.spiInt;
     cs        = &steami.io.csDisplay;
@@ -1216,10 +1046,6 @@ void Demo_main(codal::STeaMi& steami)
     btnA      = &steami.io.buttonA;
     btnB      = &steami.io.buttonB;
     buzzer    = &steami.io.speaker;
-
-    led_red   = &steami.io.ledRed;
-    led_green = &steami.io.ledGreen;
-    led_blue  = &steami.io.ledBlue;
 
     buzzer->setAnalogValue(0);
 
@@ -1327,9 +1153,9 @@ void Demo_main(codal::STeaMi& steami)
                                          {"Color Sensor", []() -> void { show_optical_sensor(); }},
                                          {"Microphone", []() -> void { show_microphone(); }},
                                          {"RTC", []() -> void { show_rtc(); }},
-                                         {"Buzzer", []() -> void { show_buzzer(); }},
+                                         {"Buzzer", []() -> void { buzzer_screen(*board, *ssd, *mcp); }},
                                          {"Buttons", []() -> void { show_button(); }},
-                                         {"LEDs", []() -> void { show_rgb(); }},
+                                         {"LEDs", []() -> void { rgb_screen(*board, *ssd, *mcp); }},
                                          {"Screen", []() -> void { show_screen(); }},
                                          {"Battery", []() -> void { show_battery(); }},
                                          {"Pads \"tete\"", []() -> void { show_pads(); }},

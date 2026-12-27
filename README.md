@@ -14,13 +14,16 @@ One folder per sample in [`samples/`](samples/). [`samples/main.cpp`](samples/ma
 the sample selected at build time by a configuration flag (`BLINK_SAMPLE` by default; the list
 is in `main.cpp`).
 
+[`samples/common/`](samples/common/) holds what several samples share: text, buttons, menu, screens. The part that
+does not need the board is tested on the computer by [`tests/test_common.cpp`](tests/test_common.cpp).
+
 The board support comes from four libraries, pinned in `target-locked.json`:
 
 - [codal-core](https://github.com/letssteam/codal-core): the CODAL runtime;
 - [codal-stm32](https://github.com/letssteam/codal-stm32): the STM32 drivers;
 - [codal-jacdac](https://github.com/letssteam/codal-jacdac): Jacdac, with the physical layer of
   the micro:bit;
-- [codal-stm32-STEAM32_WB55RG](https://github.com/letssteam/codal-stm32-STEAM32_WB55RG): the
+- [codal-stm32-STEAM32_WB55RG](https://github.com/steamicc/codal-stm32-STEAM32_WB55RG): the
   model of the board.
 
 ## Build a sample

@@ -12,8 +12,6 @@
     #include "SAI_sample.h"
 #elif defined(VL53L1X_SAMPLE)
     #include "VL53L1X_sample.h"
-#elif defined(HTS221_SAMPLE)
-    #include "HTS221_sample.h"
 #elif defined(WSEN_PADS_SAMPLE)
     #include "WSEN-PADS_sample.h"
 #elif defined(BME280_SAMPLE)
