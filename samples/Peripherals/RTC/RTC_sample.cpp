@@ -130,11 +130,11 @@ void read_number(STM32Serial& serial, const char* prompt, uint16_t min_value, ui
 
     while (true) {
         purge_serial_buffer(serial);
-        uint8_t buffer[2] = {0};
+        uint8_t buffer[3] = {0};  // two digits and the end of the string
         printf(prompt);
 
         serial.read(buffer, 2, SerialMode::SYNC_SPINWAIT);
-        sscanf((const char*)buffer, "%2u", &tmp_value);
+        sscanf((const char*)buffer, "%2hu", &tmp_value);
 
         if (tmp_value < min_value || tmp_value > max_value) {
             printf("Bad value. the value must be within the range [%u; %u]\r\n", min_value, max_value);
