@@ -14,6 +14,8 @@
     #include "HTS221_sample.h"
 #elif defined(WSEN_PADS_SAMPLE)
     #include "WSEN-PADS_sample.h"
+#elif defined(BME280_SAMPLE)
+    #include "BME280_sample.h"
 #elif defined(SCANNER_I2C_SAMPLE)
     #include "ScannerI2C.h"
 #elif defined(OLED_SSD1327_SAMPLE)
