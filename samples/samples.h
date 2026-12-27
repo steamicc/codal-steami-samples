@@ -32,10 +32,10 @@ void batterieNiveau(codal::STeaMi& steami);
 void driverImp34dt05(codal::STeaMi& steami);
 
 // ecran
-void driverSsd1327(codal::STeaMi& steami);
+void premierProgramme(codal::STeaMi& steami);
 
 // stockage
-void driverDaplinkFlash(codal::STeaMi& steami);
+void stockageUsb(codal::STeaMi& steami);
 
 // avance
 void horloge(codal::STeaMi& steami);
