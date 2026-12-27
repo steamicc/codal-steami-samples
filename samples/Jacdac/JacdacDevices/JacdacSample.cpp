@@ -104,8 +104,9 @@ void JacdacSample_main(codal::STeaMi& steami)
 {
     steami.serial.init(115'200);
 
-    STM32SingleWireSerial line(steami.io.jacdacTx);
-    Jacdac jacdac(line, boardId());
+    // static: about 1 kB that the stack of the main fiber does not have to carry
+    static STM32SingleWireSerial line(steami.io.jacdacTx);
+    static Jacdac jacdac(line, boardId());
     bus = &jacdac;
 
     printf("\r\n");
