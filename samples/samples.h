@@ -16,6 +16,7 @@ void bleAnnonce(codal::STeaMi& steami);
 void jacdacModules(codal::STeaMi& steami);
 
 // environnement
+void meteo(codal::STeaMi& steami);
 void driverBme280(codal::STeaMi& steami);
 void driverWsen(codal::STeaMi& steami);
 
