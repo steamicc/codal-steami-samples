@@ -4,6 +4,17 @@ on:
   pull_request:
 
 jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout PR
+        uses: actions/checkout@v4
+
+      - name: Test the common code on the computer
+        run: |
+          g++ -std=c++20 -Wall -Wextra -Werror -fsanitize=address,undefined -Isamples/common tests/test_common.cpp -o /tmp/test_common
+          /tmp/test_common
+
   build:
     runs-on: ubuntu-latest
     container:
@@ -42,7 +53,7 @@ jobs:
       - name: checkout codal-stm32-STEAM32_WB55RG
         uses: actions/checkout@v2
         with:
-          repository: letssteam/codal-stm32-STEAM32_WB55RG
+          repository: steamicc/codal-stm32-STEAM32_WB55RG
           path: codal/libraries/codal-stm32-STEAM32_WB55RG
           submodules: recursive
           

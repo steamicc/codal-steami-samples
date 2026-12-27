@@ -67,7 +67,7 @@
       },
       {
         "name": "codal-stm32-STEAM32_WB55RG", 
-        "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG",
+        "url": "https://github.com/steamicc/codal-stm32-STEAM32_WB55RG",
         "branch": "main",
         "type": "git"
       }

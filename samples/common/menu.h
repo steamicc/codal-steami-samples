@@ -85,7 +85,7 @@ class ScreenMenu {
 
         unsigned midPoint = MENU_MIDDLE_POS_Y - midMenu * MENU_LINE_HEIGHT;
 
-        for (uint8_t i = menuOffset; i < menuOffset + MENU_ENTRY_PER_SCREEN; ++i) {
+        for (uint8_t i = menuOffset; i < menuOffset + MENU_ENTRY_PER_SCREEN && i < entries.size(); ++i) {
             unsigned relativePos = (i * MENU_LINE_HEIGHT) - (menuOffset * MENU_LINE_HEIGHT);
             ssd.drawText(entries[i].name, MENU_POS_X, midPoint + relativePos, 0xFF);
         }

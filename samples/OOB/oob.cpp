@@ -19,35 +19,27 @@ using namespace std;
 #include "ism330dl.h"
 #include "lis2mdl.h"
 #include "mcp23009-e.h"
-#include "menu.h"
 #include "pcm_utils.h"
 #include "pdm2pcm.h"
 #include "ssd1327.h"
 // #include "STM32SingleWireSerial.h"
 
 #include "accelero.h"
-#include "buzzer.h"
 #include "compass.h"
 #include "game.h"
-#include "rgb.h"
+#include "screens.h"
 #include "sensors.h"
 #include "utils.h"
-
-typedef void (*prog_func)(void);
 
 STM32SPI* spi       = nullptr;
 STM32Pin* cs        = nullptr;
 STM32Pin* dc        = nullptr;
 STM32Pin* rst       = nullptr;
-STM32Pin* led_red   = nullptr;
-STM32Pin* led_green = nullptr;
-STM32Pin* led_blue  = nullptr;
 SSD1327_SPI* ssd    = nullptr;
 
 STM32Pin* btnMenu   = nullptr;
 STM32Pin* btnA      = nullptr;
 STM32Pin* btnB      = nullptr;
-STM32Pin* buzzer    = nullptr;
 
 MCP23009E* mcp      = nullptr;
 HTS221* hts         = nullptr;
@@ -66,13 +58,8 @@ void Demo_OOB(codal::STeaMi& steami)
     btnMenu   = &steami.io.buttonMenu;
     btnA      = &steami.io.buttonA;
     btnB      = &steami.io.buttonB;
-    buzzer    = &steami.io.speaker;
 
-    led_red   = &steami.io.ledRed;
-    led_green = &steami.io.ledGreen;
-    led_blue  = &steami.io.ledBlue;
-
-    buzzer->setAnalogValue(0);
+    steami.io.speaker.setAnalogValue(0);
 
     steami.serial.init(115'200);
     steami.sleep(500);
@@ -115,7 +102,9 @@ void Demo_OOB(codal::STeaMi& steami)
     lis->init();
 
     unsigned select_prog = 0;
-    vector<prog_func> progs({game, buzzer_prog, sensors_prog, rgb_prog, compass_prog, accelero_prog});
+    const vector<function<void()>> progs = {
+        game,         [&] { buzzer_screen(steami, *ssd, *mcp); }, sensors_prog, [&] { rgb_screen(steami, *ssd, *mcp); },
+        compass_prog, accelero_prog};
 
     printf("Init done\nHello STeamy !\r\n");
     ssd->fill(0x00);
