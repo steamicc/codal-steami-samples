@@ -1,22 +1,37 @@
 #include "samples.h"
 
-using namespace std;
-using namespace codal;
+#include <SteamiButtons.h>
+#include <SteamiLed.h>
+
+#include <cstdio>
+
+// Chaque appui sur A, B ou MENU allume ou éteint la LED rouge, verte ou bleue.
 
 void ledsBoutons(codal::STeaMi& steami)
 {
-    STM32Pin& led_red   = steami.io.ledRed;
-    STM32Pin& led_green = steami.io.ledGreen;
-    STM32Pin& led_blue  = steami.io.ledBlue;
+    steami.serial.init(115'200);
 
-    STM32Pin& btn_A     = steami.io.buttonA;
-    STM32Pin& btn_B     = steami.io.buttonB;
-    STM32Pin& btn_M     = steami.io.buttonMenu;
+    static const struct {
+        SteamiButton bouton;
+        SteamiLed::Color couleur;
+        const char* nom;
+    } paires[] = {{SteamiButton::A, SteamiLed::RED, "A"},
+                  {SteamiButton::B, SteamiLed::GREEN, "B"},
+                  {SteamiButton::MENU, SteamiLed::BLUE, "MENU"}};
+
+    // static : les interruptions des boutons lisent cet objet. Dans la pile, CODAL le déplacerait pendant
+    // sleep(), et le programme planterait au prochain appui.
+    static SteamiButtons boutons;
+    SteamiLed led;
+    boutons.begin();
 
     while (true) {
-        led_red.setDigitalValue(btn_A.getDigitalValue() ? 0 : 1);
-        led_green.setDigitalValue(btn_B.getDigitalValue() ? 0 : 1);
-        led_blue.setDigitalValue(btn_M.getDigitalValue() ? 0 : 1);
-        steami.sleep(50);
+        for (const auto& paire : paires) {
+            if (boutons.wasPressed(paire.bouton)) {  // une seule fois par appui
+                led.toggle(paire.couleur);
+                printf("Bouton %s\r\n", paire.nom);
+            }
+        }
+        steami.sleep(5);
     }
 }

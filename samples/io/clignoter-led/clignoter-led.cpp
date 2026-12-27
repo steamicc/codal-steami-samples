@@ -1,17 +1,18 @@
 #include "samples.h"
 
-using namespace std;
-using namespace codal;
+#include <SteamiLed.h>
+
+// La LED passe au rouge, au vert, puis au bleu.
 
 void clignoterLed(codal::STeaMi& steami)
 {
-    bool state = false;
+    SteamiLed led;
 
     while (true) {
-        steami.io.ledBlue.setDigitalValue((int)state);
-        steami.io.ledRed.setDigitalValue((int)!state);
-
-        steami.sleep(500);
-        state = !state;
+        for (const auto couleur : {SteamiLed::RED, SteamiLed::GREEN, SteamiLed::BLUE}) {
+            led.on(couleur);
+            steami.sleep(500);
+            led.off(couleur);
+        }
     }
 }

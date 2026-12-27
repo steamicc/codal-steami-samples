@@ -17,14 +17,12 @@ static constexpr auto sample = jacdacModules;
 static constexpr auto sample = meteo;
 #elif defined(DRIVER_BME280_SAMPLE)
 static constexpr auto sample = driverBme280;
-#elif defined(DRIVER_WSEN_SAMPLE)
-static constexpr auto sample = driverWsen;
-#elif defined(DRIVER_APDS9960_SAMPLE)
-static constexpr auto sample = driverApds9960;
-#elif defined(DRIVER_VL53L1X_SAMPLE)
-static constexpr auto sample = driverVl53l1x;
-#elif defined(DRIVER_BQ27441_SAMPLE)
-static constexpr auto sample = driverBq27441;
+#elif defined(LUMIERE_COULEUR_SAMPLE)
+static constexpr auto sample = lumiereCouleur;
+#elif defined(DISTANCE_MESURE_SAMPLE)
+static constexpr auto sample = distanceMesure;
+#elif defined(BATTERIE_NIVEAU_SAMPLE)
+static constexpr auto sample = batterieNiveau;
 #elif defined(DRIVER_IMP34DT05_SAMPLE)
 static constexpr auto sample = driverImp34dt05;
 #elif defined(DRIVER_SSD1327_SAMPLE)

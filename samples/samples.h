@@ -18,16 +18,15 @@ void jacdacModules(codal::STeaMi& steami);
 // environnement
 void meteo(codal::STeaMi& steami);
 void driverBme280(codal::STeaMi& steami);
-void driverWsen(codal::STeaMi& steami);
 
 // lumiere
-void driverApds9960(codal::STeaMi& steami);
+void lumiereCouleur(codal::STeaMi& steami);
 
 // distance
-void driverVl53l1x(codal::STeaMi& steami);
+void distanceMesure(codal::STeaMi& steami);
 
 // batterie
-void driverBq27441(codal::STeaMi& steami);
+void batterieNiveau(codal::STeaMi& steami);
 
 // microphone
 void driverImp34dt05(codal::STeaMi& steami);
