@@ -29,7 +29,7 @@ void distanceMesure(codal::STeaMi& steami);
 void batterieNiveau(codal::STeaMi& steami);
 
 // microphone
-void driverImp34dt05(codal::STeaMi& steami);
+void microphoneNiveau(codal::STeaMi& steami);
 
 // ecran
 void premierProgramme(codal::STeaMi& steami);
