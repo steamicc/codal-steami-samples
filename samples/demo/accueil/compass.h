@@ -42,9 +42,9 @@ void compass_prog()
     float cx          = 64;
     float cy          = 64;
     float calib_min_x = std::numeric_limits<float>::max();
-    float calib_max_x = std::numeric_limits<float>::min();
+    float calib_max_x = std::numeric_limits<float>::lowest();
     float calib_min_y = std::numeric_limits<float>::max();
-    float calib_max_y = std::numeric_limits<float>::min();
+    float calib_max_y = std::numeric_limits<float>::lowest();
 
     // calibration
     ssd->fill(0x00);
