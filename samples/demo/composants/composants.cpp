@@ -1033,6 +1033,31 @@ void show_qwic()
     }
 }
 
+// A part, pour rendre la pile : la liste des entrees en prend 760 octets sur 2048, et composants() ne finit jamais.
+[[gnu::noinline]] static void create_main_menu()
+{
+    vector<MenuEntry> mainMenuEntries = {{"Temp & Hum", []() -> void { show_temp_hum(); }},
+                                         {"Pressure", []() -> void { show_pressure(); }},
+                                         {"Time Of Flight", []() -> void { show_tof(); }},
+                                         {"Acc / Gyro / Magn", []() -> void { show_acc_gyro_magn(); }},
+                                         {"Color Sensor", []() -> void { show_optical_sensor(); }},
+                                         {"Microphone", []() -> void { show_microphone(); }},
+                                         {"RTC", []() -> void { show_rtc(); }},
+                                         {"Buzzer", []() -> void { buzzer_screen(*board, *ssd, *mcp); }},
+                                         {"Buttons", []() -> void { show_button(); }},
+                                         {"LEDs", []() -> void { rgb_screen(*board, *ssd, *mcp); }},
+                                         {"Screen", []() -> void { show_screen(); }},
+                                         {"Battery", []() -> void { show_battery(); }},
+                                         {"Pads \"tete\"", []() -> void { show_pads(); }},
+                                         {"Pads micro:bit", []() -> void { show_microbit(); }},
+                                         {"PWM micro:bit", []() -> void { show_pwm_microbit(); }},
+                                         {"Analog micro:bit", []() -> void { show_analog_microbit(); }},
+                                         {"jacdac (SWS)", []() -> void { show_jacdac(); }},
+                                         {"DapLink Flash", []() -> void { show_flash(); }},
+                                         {"QWIIC", []() -> void { show_qwic(); }}};
+    mainMenu = new ScreenMenu(*ssd, mainMenuEntries);
+}
+
 void composants(codal::STeaMi& steami)
 {
     board     = &steami;
@@ -1146,26 +1171,7 @@ void composants(codal::STeaMi& steami)
     printf("Hello STeaMi !\r\n");
     steami.sleep(1'500);
 
-    vector<MenuEntry> mainMenuEntries = {{"Temp & Hum", []() -> void { show_temp_hum(); }},
-                                         {"Pressure", []() -> void { show_pressure(); }},
-                                         {"Time Of Flight", []() -> void { show_tof(); }},
-                                         {"Acc / Gyro / Magn", []() -> void { show_acc_gyro_magn(); }},
-                                         {"Color Sensor", []() -> void { show_optical_sensor(); }},
-                                         {"Microphone", []() -> void { show_microphone(); }},
-                                         {"RTC", []() -> void { show_rtc(); }},
-                                         {"Buzzer", []() -> void { buzzer_screen(*board, *ssd, *mcp); }},
-                                         {"Buttons", []() -> void { show_button(); }},
-                                         {"LEDs", []() -> void { rgb_screen(*board, *ssd, *mcp); }},
-                                         {"Screen", []() -> void { show_screen(); }},
-                                         {"Battery", []() -> void { show_battery(); }},
-                                         {"Pads \"tete\"", []() -> void { show_pads(); }},
-                                         {"Pads micro:bit", []() -> void { show_microbit(); }},
-                                         {"PWM micro:bit", []() -> void { show_pwm_microbit(); }},
-                                         {"Analog micro:bit", []() -> void { show_analog_microbit(); }},
-                                         {"jacdac (SWS)", []() -> void { show_jacdac(); }},
-                                         {"DapLink Flash", []() -> void { show_flash(); }},
-                                         {"QWIIC", []() -> void { show_qwic(); }}};
-    mainMenu                          = new ScreenMenu(*ssd, mainMenuEntries);
+    create_main_menu();
 
     while (1) {
         show_main_menu();
