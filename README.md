@@ -14,10 +14,12 @@ One folder per sample in [`samples/`](samples/). [`samples/main.cpp`](samples/ma
 the sample selected at build time by a configuration flag (`BLINK_SAMPLE` by default; the list
 is in `main.cpp`).
 
-The board support comes from three libraries, pinned in `target-locked.json`:
+The board support comes from four libraries, pinned in `target-locked.json`:
 
 - [codal-core](https://github.com/letssteam/codal-core): the CODAL runtime;
 - [codal-stm32](https://github.com/letssteam/codal-stm32): the STM32 drivers;
+- [codal-jacdac](https://github.com/letssteam/codal-jacdac): Jacdac, with the physical layer of
+  the micro:bit;
 - [codal-stm32-STEAM32_WB55RG](https://github.com/letssteam/codal-stm32-STEAM32_WB55RG): the
   model of the board.
 
@@ -46,6 +48,13 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work
 
 The build writes `STM32.hex` and `STM32.bin`. Copy one of them to the `STeaMi` USB volume to
 flash the board.
+
+## Jacdac
+
+`JACDAC_SAMPLE` ([`samples/Jacdac/JacdacDevices`](samples/Jacdac/JacdacDevices)) makes the board
+join the Jacdac bus as a client, as a micro:bit does. Every second it prints on the serial port
+(115200 baud) the modules plugged into the Jacdac connector, their services and the reading of
+the sensors; a button module prints a line when it is pressed and released.
 
 ## FUS operator
 

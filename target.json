@@ -60,6 +60,12 @@
         "type": "git"
       },
       {
+        "name": "codal-jacdac",
+        "url": "https://github.com/letssteam/codal-jacdac",
+        "branch": "main",
+        "type": "git"
+      },
+      {
         "name": "codal-stm32-STEAM32_WB55RG", 
         "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG",
         "branch": "main",

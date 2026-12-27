@@ -21,6 +21,7 @@ add_library(codal-steami-samples ${TOP_LEVEL_SOURCE_FILES} ${TOP_LEVEL_SOURCE_FI
 
 target_link_libraries(
     codal-steami-samples
+    codal-jacdac
     codal-stm32-STEAM32_WB55RG
     codal-stm32
     codal-core
