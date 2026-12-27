@@ -7,14 +7,27 @@ on:
   create:
 
 jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      samples: ${{ steps.list.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: List the samples of main.cpp
+        id: list
+        run: |
+          samples=$(grep -oE '[A-Z0-9_]+_SAMPLE' samples/main.cpp | sort -u | jq -Rnc '[inputs]')
+          echo "samples=$samples" | tee -a "$GITHUB_OUTPUT"
+
   build:
+    needs: list
     runs-on: ubuntu-latest
     container:
       image: letssteam/makecode-toolchain:latest
       options: --user 1001 --security-opt no-new-privileges
     strategy:
       matrix:
-        samples: ['BUTTONS_SAMPLE','SERIAL_SAMPLE','FAULT_SAMPLE','SIGLE_WIRE_SERIAL_SAMPLE','SAI_SAMPLE','VL53L1X_SAMPLE','WSEN_PADS_SAMPLE','BME280_SAMPLE','SCANNER_I2C_SAMPLE','OLED_SSD1327_SAMPLE','APDS9960_SAMPLE','BQ27441_SAMPLE','RTC_SAMPLE','DAPLINK_FLASH_SAMPLE','DEMO_SAMPLE','FUS_WS_OPERATOR_SAMPLE','BLE_BROADCAST_SAMPLE','OOB_SAMPLE','JACDAC_SAMPLE','BLINK_SAMPLE']
+        samples: ${{ fromJSON(needs.list.outputs.samples) }}
     env:
       REPO_NAME: ${{ github.event.repository.name }}
       REPO_PATH: codal/libraries/${{ github.event.repository.name }}

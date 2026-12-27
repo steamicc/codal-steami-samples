@@ -10,8 +10,9 @@ program the board are MicroPython and Arduino: see the [STeaMi wiki](https://wik
 
 ## Content
 
-One folder per sample in [`samples/`](samples/). [`samples/main.cpp`](samples/main.cpp) starts
-the sample selected at build time by a configuration flag (`BLINK_SAMPLE` by default; the list
+One folder per sample in [`samples/`](samples/): `<topic>/<name>/<name>.cpp`, with the names of
+[arduino-steami-sample](https://github.com/steamicc/arduino-steami-sample). [`samples/main.cpp`](samples/main.cpp) starts
+the sample selected at build time by a configuration flag (`CLIGNOTER_LED_SAMPLE` by default; the list
 is in `main.cpp`).
 
 [`samples/common/`](samples/common/) holds what several samples share: text, buttons, menu, screens. The part that
@@ -42,7 +43,7 @@ cat > codal.json <<'JSON'
     "type": "git",
     "dev": true
   },
-  "config": { "BUTTONS_SAMPLE": 1 }
+  "config": { "LEDS_BOUTONS_SAMPLE": 1 }
 }
 JSON
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work \
@@ -54,7 +55,7 @@ flash the board.
 
 ## Jacdac
 
-`JACDAC_SAMPLE` ([`samples/Jacdac/JacdacDevices`](samples/Jacdac/JacdacDevices)) makes the board
+`JACDAC_MODULES_SAMPLE` ([`samples/communication/jacdac-modules`](samples/communication/jacdac-modules)) makes the board
 join the Jacdac bus as a client, as a micro:bit does. Every second it prints on the serial port
 (115200 baud) the modules plugged into the Jacdac connector, their services and the reading of
 the sensors; a button module prints a line when it is pressed and released.
