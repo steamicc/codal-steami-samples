@@ -18,8 +18,17 @@ is in `main.cpp`). The build stops on a flag that is not in the list.
 [`samples/common/`](samples/common/) holds what several samples share: text, buttons, menu, screens. The part that
 does not need the board is tested on the computer by [`tests/test_common.cpp`](tests/test_common.cpp).
 
-The board support comes from four libraries, pinned in `target-locked.json`:
+The samples move, one after the other, to `Steami`, the object of
+[arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib/blob/main/codal/README.md) that knows the board: the same
+program runs on a V1a, a V1b and a V1c, each with its own sensors. Start from
+[`meteo`](samples/environnement/meteo/meteo.cpp). When a sample needs one chip in particular, `Steami` gives its driver:
+see [`driver-bme280`](samples/environnement/driver-bme280/driver-bme280.cpp). What remains to move is in
+https://github.com/steamicc/codal-steami-samples/issues/18.
 
+The board support comes from five libraries, listed in `target.json`:
+
+- [arduino-steami-lib](https://github.com/steamicc/arduino-steami-lib): the drivers and the `Steami` object, shared with
+  Arduino, at the tag of a release;
 - [codal-core](https://github.com/letssteam/codal-core): the CODAL runtime;
 - [codal-stm32](https://github.com/letssteam/codal-stm32): the STM32 drivers;
 - [codal-jacdac](https://github.com/letssteam/codal-jacdac): Jacdac, with the physical layer of

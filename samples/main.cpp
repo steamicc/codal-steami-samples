@@ -13,6 +13,8 @@ static constexpr auto sample = serieUnFil;
 static constexpr auto sample = bleAnnonce;
 #elif defined(JACDAC_MODULES_SAMPLE)
 static constexpr auto sample = jacdacModules;
+#elif defined(METEO_SAMPLE)
+static constexpr auto sample = meteo;
 #elif defined(DRIVER_BME280_SAMPLE)
 static constexpr auto sample = driverBme280;
 #elif defined(DRIVER_WSEN_SAMPLE)

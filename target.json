@@ -15,7 +15,7 @@
       "DEVICE_SRAM_BASE": "0x20000004",
       "DEVICE_SRAM_END": "0x20030000",
       "DEVICE_STACK_BASE": "DEVICE_SRAM_END",
-      "DEVICE_STACK_SIZE": 2048,
+      "DEVICE_STACK_SIZE": 4096,
       "DEVICE_HEAP_ALLOCATOR": 1,
       "DEVICE_TAG": 0,
       "SCHEDULER_TICK_PERIOD_US": 1000,
@@ -47,6 +47,12 @@
     "cpp_flags": "-ggdb3 -std=c++23 -fwrapv -fno-rtti -fno-threadsafe-statics -fno-exceptions -fno-unwind-tables -Wl,--gc-sections -Wl,--sort-common -Wl,--sort-section=alignment -Wno-format -u _printf_float",
     "linker_flags": "-Wl,--no-wchar-size-warning -Wl,--gc-sections -Wl,--wrap,atexit -Wl,--defsym=LD_FLASH_OFFSET=0 -Wl,--defsym=LD_MAX_SIZE=0x80000 -Wl,--defsym=LD_MAX_DATA_SIZE=0x30000 -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Wl,--start-group -lstdc++ -lsupc++ -lm -lc -lgcc -Wl,--end-group",
     "libraries": [
+      {
+        "name": "arduino-steami-lib",
+        "url": "https://github.com/steamicc/arduino-steami-lib",
+        "branch": "v0.103.0",
+        "type": "git"
+      },
       {
         "name": "codal-core",
         "url": "https://github.com/letssteam/codal-core.git",
