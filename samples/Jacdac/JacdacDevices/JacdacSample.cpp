@@ -153,6 +153,7 @@ void JacdacSample_main(codal::STeaMi& steami)
 
     // static: about 1 kB that the stack of the main fiber does not have to carry
     static STM32SingleWireSerial line(steami.io.jacdacTx);
+    line.setBreakAfterDMA(true);  // the modules want the end pulse right after the last byte
     static Jacdac jacdac(line, boardId());
     bus = &jacdac;
 
