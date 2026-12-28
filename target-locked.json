@@ -2,7 +2,7 @@
     "architecture": "CORTEX_M4F",
     "asm_flags": "-fno-exceptions -fno-unwind-tables --specs=nano.specs -mcpu=cortex-m4 -mthumb",
     "board": "STEAM32_WB55RG",
-    "c_flags": "-O0 -ggdb3 -std=c2x --specs=nano.specs -Warray-bounds -u _printf_float -Wno-format",
+    "c_flags": "-ggdb3 -std=c2x --specs=nano.specs -Warray-bounds -u _printf_float -Wno-format",
     "cmake_definitions": {},
     "config": {
         "ARDUINO_STEAM32_WB55RG": 1,
@@ -20,7 +20,7 @@
         "DEVICE_SRAM_BASE": "0x20000004",
         "DEVICE_SRAM_END": "0x20030000",
         "DEVICE_STACK_BASE": "DEVICE_SRAM_END",
-        "DEVICE_STACK_SIZE": 2048,
+        "DEVICE_STACK_SIZE": 4096,
         "DEVICE_TAG": 0,
         "EVENT_LISTENER_DEFAULT_FLAGS": "MESSAGE_BUS_LISTENER_DROP_IF_BUSY",
         "HAL_UART_MODULE_ENABLED": 1,
@@ -32,39 +32,51 @@
         "VARIANT": "variant_STEAM32_WB55RG",
         "VARIANT_H": "\"variant_STEAM32_WB55RG.h\""
     },
-    "cpp_flags": "-O0 -ggdb3 -std=c++23 -fwrapv -fno-rtti -fno-inline -fno-threadsafe-statics -fno-exceptions -fno-unwind-tables -Wl,--gc-sections -Wl,--sort-common -Wl,--sort-section=alignment -Wno-format -u _printf_float",
+    "cpp_flags": "-ggdb3 -std=c++23 -fwrapv -fno-rtti -fno-threadsafe-statics -fno-exceptions -fno-unwind-tables -Wl,--gc-sections -Wl,--sort-common -Wl,--sort-section=alignment -Wno-format -u _printf_float",
     "cpu_opts": "-mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard",
-    "definitions": "-DSTM32WBxx -DSTM32WB55xx -DCUSTOM_PERIPHERAL_PINS -include codal-stm32-STEAM32_WB55RG/inc/localconf.h -DI2C_IRQ_PRIO=0",
+    "definitions": "-DSTM32WBxx -DSTM32WB55xx -DCUSTOM_PERIPHERAL_PINS -DI2C_IRQ_PRIO=0",
     "device": "STM32",
     "generate_bin": true,
     "generate_hex": true,
     "libraries": [
         {
-            "branch": "02c59a859bac46cea65acc268a1ca01036ea7dae",
+            "branch": "69045fa69881d1a2b4559f719b16e461dd62d1aa",
+            "name": "arduino-steami-lib",
+            "type": "git",
+            "url": "https://github.com/steamicc/arduino-steami-lib"
+        },
+        {
+            "branch": "9d1788c9d4bf0fed0597a6056a103febf5e4eea1",
             "name": "codal-core",
             "type": "git",
             "url": "https://github.com/letssteam/codal-core.git"
         },
         {
-            "branch": "bfdb5c861a39cf482f93ce6f3bb2b42da8684287",
+            "branch": "ab0d21d5c2ac9522580510b17741bad56e0611e2",
             "name": "codal-stm32",
             "type": "git",
             "url": "https://github.com/letssteam/codal-stm32"
         },
         {
-            "branch": "d281ea287d57d00ccc6b06b4aa683c150c1de6fc",
+            "branch": "4e58f21546693be2418e44a5b87f9376e8263f10",
+            "name": "codal-jacdac",
+            "type": "git",
+            "url": "https://github.com/letssteam/codal-jacdac"
+        },
+        {
+            "branch": "180c7beb5f2b324bc2004bb121d3ec5b6d532ea0",
             "name": "codal-stm32-STEAM32_WB55RG",
             "type": "git",
-            "url": "https://github.com/letssteam/codal-stm32-STEAM32_WB55RG"
+            "url": "https://github.com/steamicc/codal-stm32-STEAM32_WB55RG"
         }
     ],
-    "linker_flags": "-Wl,--no-wchar-size-warning -Wl,--gc-sections -Wl,--wrap,atexit -Wl,--defsym=LD_FLASH_OFFSET=0 -Wl,--defsym=LD_MAX_SIZE=0x100000 -Wl,--defsym=LD_MAX_DATA_SIZE=0x30000 -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Wl,--start-group -lstdc++ -lsupc++ -lm -lc -lgcc -Wl,--end-group",
+    "linker_flags": "-Wl,--no-wchar-size-warning -Wl,--gc-sections -Wl,--wrap,atexit -Wl,--defsym=LD_FLASH_OFFSET=0 -Wl,--defsym=LD_MAX_SIZE=0x80000 -Wl,--defsym=LD_MAX_DATA_SIZE=0x30000 -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -Wl,--start-group -lstdc++ -lsupc++ -lm -lc -lgcc -Wl,--end-group",
     "mcu": "cortex-m4",
     "post_process": "",
     "processor": "STM32WB",
     "product_line": "STM32WB55xx",
     "series": "STM32WBxx",
-    "snapshot_version": "v0.0.2",
+    "snapshot_version": "v0.1.0",
     "toolchain": "ARM_GCC",
     "variant": "STM32WBxx/WB55R(C-E-G)V"
 }
