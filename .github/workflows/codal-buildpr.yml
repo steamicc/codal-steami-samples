@@ -78,3 +78,27 @@ jobs:
         run: |
           cd codal
           ./build.py -c
+
+  # What a codal.json without "dev" gets: the libraries of target-locked.json, on a fresh clone.
+  locked:
+    name: build (locked libraries)
+    runs-on: ubuntu-latest
+    container:
+      image: letssteam/makecode-toolchain:latest
+      options: --user 1001 --security-opt no-new-privileges
+    steps:
+      - name: checkout codal
+        uses: actions/checkout@v4
+        with:
+          repository: letssteam/codal
+
+      - name: checkout PR
+        uses: actions/checkout@v4
+        with:
+          path: libraries/codal-steami-samples
+
+      - name: build with target-locked.json
+        run: |
+          echo '{"target": {"name": "codal-steami-samples", "url": "https://github.com/steamicc/codal-steami-samples", "branch": "main", "type": "git"}}' > codal.json
+          ./build.py
+          test -s STM32.hex

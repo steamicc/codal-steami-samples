@@ -63,6 +63,12 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work -w /work
 The build writes `STM32.hex` and `STM32.bin`. Copy one of them to the `STeaMi` USB volume to
 flash the board.
 
+With `"dev": true`, the build takes the latest libraries, from `target.json`. Without it, it takes the exact versions
+of `target-locked.json`, which work together.
+
+To renew these versions, once they are tried on a board: run `python3 scripts/snapshot.py v0.2.0` in a branch, with the
+next version, and open a pull request. Once it is merged, put the tag `v0.2.0` on the merged commit.
+
 ## Jacdac
 
 `JACDAC_MODULES_SAMPLE` ([`samples/communication/jacdac-modules`](samples/communication/jacdac-modules)) makes the board
