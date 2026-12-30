@@ -50,7 +50,7 @@
       {
         "name": "arduino-steami-lib",
         "url": "https://github.com/steamicc/arduino-steami-lib",
-        "branch": "v0.106.1",
+        "branch": "v0.111.3",
         "type": "git"
       },
       {
