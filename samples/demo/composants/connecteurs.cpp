@@ -207,6 +207,13 @@ void essayerQwiic(Demo& demo)
 {
     auto& bus = demo.steami.i2cExt;
 
+    // Sans module, la première recherche dure une dizaine de secondes.
+    demo.ecran.clear();
+    demo.ecran.title("Qwiic");
+    demo.ecran.text("Recherche...");
+    demo.ecran.subtitle("MENU : retour");
+    demo.ecran.show();
+
     while (!demo.suivant()) {
         int nombre = 0;
         std::string adresses[3];  // deux par ligne, pour l'écran de 128 points ; les suivantes sont seulement comptées
