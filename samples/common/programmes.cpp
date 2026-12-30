@@ -57,7 +57,7 @@ void sonner(Demo& demo)
             demo.ecran.title("Son (Hz)");
             demo.ecran.text(nombre.c_str(), x, y, STEAMI_WHITE, 2);
             demo.ecran.text(curseur.c_str(), x, y + demo.ecran.textHeight(2), STEAMI_LIGHT, 2);
-            demo.ecran.subtitle("Croix : changer");
+            demo.ecran.subtitle("Croix : autre");
             demo.ecran.show();
         }
         demo.steami.sleep(5);

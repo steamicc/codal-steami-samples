@@ -102,7 +102,7 @@ void orienter(Demo& demo)
         demo.ecran.clear();
         demo.ecran.title("Calibration");
         demo.ecran.text("Appuyer sur A");
-        demo.ecran.subtitle("puis tourner la", "carte 12 s");
+        demo.ecran.subtitle("puis tourner", "la carte 12 s");
         demo.ecran.show();
         while (!demo.boutons.wasPressed(SteamiButton::A)) {
             if (demo.suivant()) return;

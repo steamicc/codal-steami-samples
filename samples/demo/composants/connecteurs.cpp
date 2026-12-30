@@ -38,7 +38,7 @@ void essayerPads(Demo& demo)
             demo.ecran.circle(x, demo.taille(58), demo.taille(9), STEAMI_GREEN, relie);
             demo.ecran.text(NOMS[i], x - demo.ecran.textWidth(NOMS[i]) / 2, demo.taille(74));
         }
-        demo.ecran.subtitle(pads[0].isAvailable() ? "Relier à GND" : "Pas de réponse");
+        demo.ecran.subtitle(pads[0].isAvailable() ? "Relier à GND" : "Sans réponse");
         demo.ecran.show();
         demo.steami.sleep(20);
     }
@@ -186,13 +186,13 @@ void essayerJacdac(Demo& demo)
         if (envoi) {
             if (++tour % 10 == 0) envoye++;
             fil.putc(static_cast<char>(envoye));
-            demo.ecran.title("Jacdac : envoi");
+            demo.ecran.title("Jacdac envoie");
             demo.ecran.value(static_cast<int>(envoye));
             demo.ecran.subtitle("A : recevoir");
         }
         else {
             for (int octet = fil.getc(); octet != DEVICE_NO_DATA; octet = fil.getc()) recu = octet & 0xFF;
-            demo.ecran.title("Jacdac : reçu");
+            demo.ecran.title("Jacdac reçoit");
             demo.ecran.value(recu < 0 ? "--" : std::to_string(recu).c_str());
             demo.ecran.subtitle("A : envoyer");
         }
@@ -207,14 +207,21 @@ void essayerQwiic(Demo& demo)
 {
     auto& bus = demo.steami.i2cExt;
 
+    // Sans module, la première recherche dure une dizaine de secondes.
+    demo.ecran.clear();
+    demo.ecran.title("Qwiic");
+    demo.ecran.text("Recherche...");
+    demo.ecran.subtitle("MENU : retour");
+    demo.ecran.show();
+
     while (!demo.suivant()) {
         int nombre = 0;
-        std::string adresses[2];  // trois par ligne ; les suivantes sont seulement comptées
+        std::string adresses[3];  // deux par ligne, pour l'écran de 128 points ; les suivantes sont seulement comptées
         for (uint8_t adresse = 0x08; adresse < 0x78 && !demo.boutons.isPressed(SteamiButton::MENU); adresse++) {
             if (bus.isDeviceAvailable(static_cast<uint8_t>(adresse << 1))) {
                 char texte[8];
                 snprintf(texte, sizeof(texte), "0x%02X ", static_cast<unsigned>(adresse));
-                if (nombre < 6) adresses[nombre / 3] += texte;
+                if (nombre < 6) adresses[nombre / 2] += texte;
                 nombre++;
             }
             if (adresse % 8 == 0) demo.steami.sleep(1);
@@ -222,7 +229,8 @@ void essayerQwiic(Demo& demo)
         demo.ecran.clear();
         demo.ecran.title("Qwiic");
         demo.ecran.value(nombre, nombre > 1 ? "modules" : "module");
-        demo.ecran.subtitle(adresses[0].c_str(), adresses[1].c_str());
+        demo.ecran.subtitle(adresses[0].c_str(), nombre > 2 ? adresses[1].c_str() : nullptr,
+                            nombre > 4 ? adresses[2].c_str() : nullptr);
         demo.ecran.show();
         demo.attendre(500);
     }
