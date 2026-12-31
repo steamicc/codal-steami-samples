@@ -61,8 +61,9 @@ chore(deps): Use arduino-steami-lib v0.111.3.
 
 | Workflow | What |
 | --- | --- |
-| `codal-buildpr` | tests of the common code, build with the latest libraries and with the locked ones |
-| `check-commits` | branch name, commit messages, pull request title |
+| `codal-buildpr` | lint of the workflows, tests of the common code, build with the latest libraries and with the locked ones |
+| `check-commits` | branch name, commit messages |
+| `pr-title` | pull request title |
 | `Static Analysis Report` | cppcheck, as a report |
 
 After a merge, `codal-buildtarget` builds each sample.
