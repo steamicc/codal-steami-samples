@@ -121,3 +121,18 @@ jobs:
           echo '{"target": {"name": "codal-steami-samples", "url": "https://github.com/steamicc/codal-steami-samples", "branch": "main", "type": "git"}}' > codal.json
           ./build.py
           test -s STM32.hex
+
+  # Green when all the other jobs of the workflow are. Required check: do not rename it.
+  ci-ok:
+    name: ci-ok
+    needs: [lint, tests, build, locked]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the results of the other jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<< "$RESULTS"
+          jq -e 'all(.[]; .result == "success")' <<< "$RESULTS"

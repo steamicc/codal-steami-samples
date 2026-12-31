@@ -61,7 +61,7 @@ chore(deps): Use arduino-steami-lib v0.111.3.
 
 | Workflow | What |
 | --- | --- |
-| `codal-buildpr` | lint of the workflows, tests of the common code, build with the latest libraries and with the locked ones |
+| `codal-buildpr` | lint of the workflows, tests of the common code, build with the latest libraries and with the locked ones; `ci-ok` is green when they all are |
 | `check-commits` | branch name, commit messages |
 | `pr-title` | pull request title |
 | `Static Analysis Report` | cppcheck, as a report |
