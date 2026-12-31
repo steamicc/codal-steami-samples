@@ -1,0 +1,75 @@
+name: check-commits
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - reopened
+      - synchronize
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-commit-messages:
+    runs-on: ubuntu-latest
+    env:
+      # Dependabot pull requests cannot follow the conventions: their branch
+      # is dependabot/..., and their commits and title read
+      # "chore(deps): bump x from 1 to 2". For them only, the branch and
+      # commit steps are skipped and the title step accepts that title.
+      DEPENDABOT: ${{ github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/') }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.13.1"
+          cache: "npm"
+
+      - name: Install commitlint
+        run: npm ci --ignore-scripts
+
+      - name: Validate branch name
+        if: env.DEPENDABOT != 'true'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          node -e "
+            const config = require('./.validate-branch-namerc.js');
+            const branch = process.env.BRANCH;
+            const regex = new RegExp(config.pattern);
+            if (!regex.test(branch)) {
+              console.error('Branch name not allowed: ' + branch);
+              console.error('Pattern: ' + config.pattern);
+              console.error(config.errorMsg);
+              process.exit(1);
+            }
+            console.log('Branch name OK: ' + branch);
+          "
+
+      - name: Validate commit messages
+        if: env.DEPENDABOT != 'true'
+        run: npx --no-install commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
+
+      - name: Validate PR title (used as squash commit message)
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          # Dependabot's own title. Retitled by hand, it is checked like any other.
+          if [ "$DEPENDABOT" = true ] && [[ "$PR_TITLE" == 'chore(deps): '?* ]]; then
+            echo "Dependabot title: $PR_TITLE"
+            exit 0
+          fi
+          printf '%s\n' "$PR_TITLE" | npx --no-install commitlint --verbose
