@@ -83,6 +83,10 @@ The sources of the FUS operator used to flash the wireless stack are maintained 
 The original files stay here in
 [`samples/Peripherals/FUS_WS_Operator`](samples/Peripherals/FUS_WS_Operator).
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) gives the workflow, the format of the commits and the checks.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE), with an [additional permission](LICENSE-EXCEPTION.md) to link with the

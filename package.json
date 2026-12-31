@@ -1,0 +1,22 @@
+{
+  "name": "codal-steami-samples",
+  "private": true,
+  "description": "CODAL samples for the STeaMi board.",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=20.17"
+  },
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "20.5.3",
+    "@commitlint/config-conventional": "20.5.3",
+    "git-precommit-checks": "3.1.0",
+    "husky": "9.1.7",
+    "validate-branch-name": "1.3.2"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}
