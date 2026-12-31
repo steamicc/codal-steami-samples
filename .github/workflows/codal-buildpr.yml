@@ -3,12 +3,16 @@ name: codal-buildpr
 on:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: checkout PR
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Test the common code on the computer
         run: |
@@ -17,6 +21,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
       image: letssteam/makecode-toolchain:latest
       options: --user 1001 --security-opt no-new-privileges
@@ -26,39 +31,39 @@ jobs:
       REPO_URL: ${{ github.event.repository.clone_url }}
     steps:
       - name: checkout codal
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letssteam/codal
           path: codal
 
       - name: checkout codal-core
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letssteam/codal-core
           path: codal/libraries/codal-core
 
       - name: checkout codal-stm32
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letssteam/codal-stm32
           path: codal/libraries/codal-stm32
           submodules: recursive
 
       - name: checkout codal-jacdac
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letssteam/codal-jacdac
           path: codal/libraries/codal-jacdac
 
       - name: checkout codal-stm32-STEAM32_WB55RG
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: steamicc/codal-stm32-STEAM32_WB55RG
           path: codal/libraries/codal-stm32-STEAM32_WB55RG
           submodules: recursive
           
       - name: checkout PR
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: ${{env.REPO_PATH}}
 
@@ -83,17 +88,18 @@ jobs:
   locked:
     name: build (locked libraries)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     container:
       image: letssteam/makecode-toolchain:latest
       options: --user 1001 --security-opt no-new-privileges
     steps:
       - name: checkout codal
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: letssteam/codal
 
       - name: checkout PR
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: libraries/codal-steami-samples
 
