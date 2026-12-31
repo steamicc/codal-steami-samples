@@ -20,6 +20,7 @@ concurrency:
 jobs:
   check-commit-messages:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       # Dependabot pull requests cannot follow the conventions: their branch
       # is dependabot/..., and their commits and title read
